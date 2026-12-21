@@ -350,11 +350,15 @@ export default function Home() {
       </section>
 
       {/* TESTIMONIALS TEASER */}
-      <section className="bg-maroon-900 py-20">
-        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+      <section className="relative mx-3 mt-6 overflow-hidden rounded-[2rem] bg-gradient-to-br from-burgundy-600 via-maroon-800 to-maroon-950 py-20 sm:mx-6 lg:mx-8">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(198,165,107,0.16),transparent_55%)]" />
+        <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-gold-500/10 blur-3xl" />
+        <div className="relative mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
           <SectionHeading dark eyebrow={lang === "ta" ? "வாடிக்கையாளர் கருத்துகள்" : "Client Stories"} title={t("home.testimonialsTitle")} subtitle={t("home.testimonialsSubtitle")} />
           <Reveal delay={0.15}>
-            <p className="mx-auto mt-8 max-w-xl text-white/60">{t("testimonials.empty")}</p>
+            <div className="glass mx-auto mt-10 max-w-xl rounded-3xl px-8 py-8">
+              <p className="text-sm leading-relaxed text-white/70">{t("testimonials.empty")}</p>
+            </div>
             <div className="mt-8">
               <Button to={`${base}/testimonials`} variant="light">{t("nav.testimonials")}</Button>
             </div>

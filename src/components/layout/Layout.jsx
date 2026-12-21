@@ -1,12 +1,20 @@
 import { Outlet, useLocation, useParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import { useEffect } from "react";
+import { useLanguage } from "../../context/LanguageContext";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import FloatingWhatsApp from "../shared/FloatingWhatsApp";
 
 export default function Layout() {
-  const { lang } = useParams();
+  const { lang: routeLang } = useParams();
+  const { setLang } = useLanguage();
   const location = useLocation();
+
+  // URL is the source of truth for language — keeps /en and /ta in sync.
+  useEffect(() => {
+    if (routeLang === "en" || routeLang === "ta") setLang(routeLang);
+  }, [routeLang, setLang]);
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
@@ -24,7 +32,7 @@ export default function Layout() {
         </AnimatePresence>
       </main>
       <Footer />
-      <FloatingWhatsApp lang={lang} />
+      <FloatingWhatsApp lang={routeLang} />
     </div>
   );
 }

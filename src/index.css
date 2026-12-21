@@ -45,6 +45,18 @@ body {
   font-family: var(--font-display);
 }
 
+/* Tamil pages: prefer Noto Sans Tamil so Tamil glyphs render correctly.
+   Playfair Display / Inter lack Tamil glyphs and would fall back anyway,
+   but this guarantees consistent metrics and weights. */
+html[lang="ta"] body {
+  font-family: "Noto Sans Tamil", "Inter", system-ui, sans-serif;
+}
+
+html[lang="ta"] .font-display {
+  font-family: "Noto Sans Tamil", "Playfair Display", serif;
+  font-weight: 600;
+}
+
 /* Gold accent underline for headings */
 .gold-accent::after {
   content: "";

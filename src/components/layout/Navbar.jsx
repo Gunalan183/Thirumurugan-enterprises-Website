@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, useLocation, useParams } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate, useParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Building2, Menu, Phone, X } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
@@ -91,7 +91,7 @@ export default function Navbar() {
 
         {/* Actions */}
         <div className="hidden items-center gap-3 lg:flex">
-          <LanguageSwitcher lang={lang} setLang={setLang} t={t} />
+          <LanguageSwitcher lang={lang} setLang={setLang} t={t} compact />
           <a
             href={`tel:${BUSINESS.phonePrimary.replace(/\s/g, "")}`}
             className="flex items-center gap-2 text-sm font-medium text-white/85 transition-colors hover:text-gold-400"
@@ -142,7 +142,7 @@ export default function Navbar() {
                 </NavLink>
               ))}
               <div className="flex items-center justify-between border-t border-white/10 pt-4">
-                <LanguageSwitcher lang={lang} setLang={setLang} t={t} />
+                <LanguageSwitcher lang={lang} setLang={setLang} t={t} compact />
                 <a
                   href={`tel:${BUSINESS.phonePrimary.replace(/\s/g, "")}`}
                   className="flex items-center gap-2 text-sm font-medium text-gold-400"
@@ -162,6 +162,15 @@ export default function Navbar() {
 }
 
 function LanguageSwitcher({ lang, setLang, t }) {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const switchLang = (code) => {
+    setLang(code);
+    const rest = location.pathname.replace(/^\/(en|ta)/, "") || "/";
+    navigate(`/${code}${rest === "/" ? "" : rest}${location.search}`, { replace: true });
+  };
+
   return (
     <div
       className="flex items-center rounded-full border border-white/20 p-0.5 text-xs font-semibold"
@@ -174,7 +183,7 @@ function LanguageSwitcher({ lang, setLang, t }) {
       ].map((l) => (
         <button
           key={l.code}
-          onClick={() => setLang(l.code)}
+          onClick={() => switchLang(l.code)}
           aria-pressed={lang === l.code}
           className={`rounded-full px-2.5 py-1 transition-all duration-300 ${
             lang === l.code ? "bg-gold-500 text-maroon-950" : "text-white/70 hover:text-white"

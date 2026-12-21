@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette */
+  --color-maroon-950: #3d1019;
+  --color-maroon-900: #4a1420;
+  --color-maroon-800: #641b2b;
+  --color-maroon-700: #7a2236;
+  --color-burgundy-600: #8f263d;
+  --color-burgundy-500: #a3334d;
+  --color-gold-500: #c6a56b;
+  --color-gold-400: #d4b987;
+  --color-gold-300: #e2cda3;
+  --color-ivory-50: #fdfbf8;
+  --color-ivory-100: #f8f5f0;
+  --color-ivory-200: #f1ece3;
+  --color-warmgrey-300: #e8e5de;
+  --color-charcoal-900: #252329;
+  --color-charcoal-700: #3a3740;
+  --color-charcoal-500: #6b6672;
+
+  /* Typography */
+  --font-display: "Playfair Display", "Noto Sans Tamil", serif;
+  --font-sans: "Inter", "Noto Sans Tamil", system-ui, sans-serif;
+
+  /* Elevation */
+  --shadow-card: 0 4px 24px rgb(37 35 41 / 0.08);
+  --shadow-card-hover: 0 12px 40px rgb(37 35 41 / 0.14);
+  --shadow-gold: 0 8px 24px rgb(198 165 107 / 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-charcoal-900);
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Gold accent underline for headings */
+.gold-accent::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin-top: 0.75rem;
+  background: linear-gradient(90deg, var(--color-gold-500), var(--color-gold-300));
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

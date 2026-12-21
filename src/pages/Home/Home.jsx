@@ -1,0 +1,303 @@
+import { useEffect, useRef } from "react";
+import { Link, useParams } from "react-router-dom";
+import { motion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowRight, Award, Handshake, HeartHandshake, MapPin, MessageSquareText, PhoneCall, ShieldCheck } from "lucide-react";
+import { useLanguage } from "../../context/LanguageContext";
+import { BUSINESS, INITIAL_LOCATIONS } from "../../constants/business";
+import { useProperties } from "../../hooks/useProperties";
+import SearchBar from "../../components/homepage/SearchBar";
+import PropertyCard from "../../components/properties/PropertyCard";
+import SectionHeading from "../../components/shared/SectionHeading";
+import Reveal from "../../components/animations/Reveal";
+import Button from "../../components/ui/Button";
+import Card from "../../components/ui/Card";
+import DevDataNotice from "../../components/shared/DevDataNotice";
+import { usePageTitle } from "../../hooks/usePageTitle";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const SERVICES = [
+  { key: "sale", icon: Handshake },
+  { key: "purchase", icon: ShieldCheck },
+  { key: "rental", icon: HeartHandshake },
+];
+
+const WHY_ICONS = [Handshake, MessageSquareText, HeartHandshake, PhoneCall, Award];
+
+const AREA_TA = { nainarkuppam: "நைனார்குப்பம்", othiyur: "ஓதியூர்", cheyyur: "செய்யூர்", chengalpattu: "செங்கல்பட்டு" };
+
+export default function Home() {
+  const { lang, t } = useLanguage();
+  const { lang: routeLang } = useParams();
+  const heroRef = useRef(null);
+  const base = `/${routeLang || lang}`;
+  const { properties, source } = useProperties();
+  const featured = properties.filter((p) => p.isFeatured && p.status === "available").slice(0, 3);
+  const services = t("servicesPage.items");
+  const whyItems = t("home.whyItems");
+  usePageTitle(
+    lang === "ta"
+      ? "Thirumurugan Enterprises | செய்யூர், செங்கல்பட்டு ரியல் எஸ்டேட்"
+      : "Thirumurugan Enterprises | Real Estate in Cheyyur, Chengalpattu"
+  );
+
+  // GSAP hero parallax — decorative layers drift at different speeds on scroll.
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.to(".hero-parallax-slow", {
+        yPercent: -18,
+        ease: "none",
+        scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 0.6 },
+      });
+      gsap.to(".hero-parallax-fast", {
+        yPercent: -34,
+        ease: "none",
+        scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 0.9 },
+      });
+    });
+    return () => mm.revert();
+  }, []);
+
+  return (
+    <div>
+      {/* HERO */}
+      <section ref={heroRef} className="relative overflow-hidden bg-maroon-800">
+        {/* Parallax decorative layers */}
+        <div className="hero-parallax-slow pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-gold-500/10 blur-3xl" />
+        <div className="hero-parallax-fast pointer-events-none absolute -right-24 bottom-0 h-[28rem] w-[28rem] rounded-full bg-burgundy-500/20 blur-3xl" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-maroon-800/90 to-transparent" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(198,165,107,0.22),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(143,38,61,0.5),transparent_60%)]" />
+        <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-20 sm:px-6 lg:px-8 lg:pb-32 lg:pt-28">
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-sm font-semibold uppercase tracking-[0.3em] text-gold-400"
+          >
+            {BUSINESS.nameDisplay} · {BUSINESS.primaryLocation}
+          </motion.p>
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="mt-5 max-w-4xl font-display text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-6xl"
+          >
+            {t("home.heroTitle")}
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.25 }}
+            className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85"
+          >
+            {t("home.heroDescription")}
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.4 }}
+            className="mt-8 flex flex-wrap gap-4"
+          >
+            <Button to={`${base}/properties`} variant="gold" size="lg">
+              {t("common.exploreProperties")} <ArrowRight size={18} />
+            </Button>
+            <Button to={`${base}/contact`} variant="light" size="lg">
+              {t("common.contactUs")}
+            </Button>
+          </motion.div>
+        </div>
+
+        {/* Search */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.55 }}
+          className="relative mx-auto -mt-14 max-w-6xl px-4 pb-16 sm:px-6 lg:px-8"
+        >
+          <div className="rounded-3xl border border-warmgrey-300/60 bg-white p-6 shadow-card lg:p-8">
+            <h2 className="font-display text-xl font-semibold text-charcoal-900">{t("home.searchTitle")}</h2>
+            <p className="mt-1 text-sm text-charcoal-500">{t("home.searchSubtitle")}</p>
+            <div className="mt-5">
+              <SearchBar />
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* FEATURED PROPERTIES */}
+      <section className="bg-ivory-100 py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <DevDataNotice visible={source === "dev"} />
+          <SectionHeading
+            title={t("home.featuredProperties")}
+            subtitle={t("home.featuredSubtitle")}
+          />
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {featured.map((p, i) => (
+              <Reveal key={p.slug} delay={i * 0.1}>
+                <PropertyCard property={p} />
+              </Reveal>
+            ))}
+          </div>
+          {featured.length === 0 && (
+            <p className="mt-8 text-center text-charcoal-500">{t("home.noProperties")}</p>
+          )}
+          <div className="mt-10 text-center">
+            <Button to={`${base}/properties`} variant="outline">
+              {t("nav.properties")} <ArrowRight size={16} />
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* ABOUT TEASER */}
+      <section className="bg-white py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+          <Reveal>
+            <div className="relative">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-gradient-to-br from-maroon-800 via-burgundy-600 to-maroon-950">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(198,165,107,0.25),transparent_50%)]" />
+                <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-gold-500/30 bg-maroon-950/60 p-5 backdrop-blur">
+                  <p className="font-display text-lg font-semibold text-white">{BUSINESS.nameDisplay}</p>
+                  <p className="mt-1 text-xs text-gold-400">{BUSINESS.primaryLocation}</p>
+                </div>
+              </div>
+              <div className="absolute -bottom-6 -right-6 hidden rounded-2xl bg-gold-500 px-6 py-5 shadow-gold sm:block">
+                <p className="font-display text-2xl font-bold text-maroon-950">{BUSINESS.taglineEn.split(" ").slice(0, 2).join(" ")}</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-maroon-950/70">Est. Trust</p>
+              </div>
+            </div>
+          </Reveal>
+          <Reveal delay={0.15}>
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-burgundy-600">
+              {lang === "ta" ? "எங்களைப் பற்றி" : "About Us"}
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-charcoal-900 sm:text-4xl">
+              {t("home.aboutTitle")}
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-charcoal-500">{t("home.aboutText")}</p>
+            <div className="mt-8">
+              <Button to={`${base}/about`} variant="primary">
+                {t("home.aboutCta")} <ArrowRight size={16} />
+              </Button>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section className="bg-maroon-800 py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading dark title={t("home.servicesTitle")} subtitle={t("home.servicesSubtitle")} />
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {SERVICES.map((s, i) => {
+              const data = services[s.key];
+              const Icon = s.icon;
+              return (
+                <Reveal key={s.key} delay={i * 0.1}>
+                  <Link
+                    to={`${base}/services`}
+                    className="group block h-full rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur transition-all duration-300 hover:border-gold-500/50 hover:bg-white/10"
+                  >
+                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-500 text-maroon-950 transition-transform duration-300 group-hover:scale-110">
+                      <Icon size={26} />
+                    </span>
+                    <h3 className="mt-6 font-display text-xl font-semibold text-white">
+                      {lang === "ta" ? data.taTitle : data.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-white/70">{data.description}</p>
+                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-gold-400 transition-transform group-hover:translate-x-1">
+                      {t("common.learnMore")} <ArrowRight size={15} />
+                    </span>
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* WHY CHOOSE US */}
+      <section className="bg-ivory-100 py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading title={t("home.whyTitle")} subtitle={t("home.whySubtitle")} />
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            {whyItems.map((item, i) => {
+              const Icon = WHY_ICONS[i] || Handshake;
+              return (
+                <Reveal key={item.title} delay={i * 0.08}>
+                  <Card hover className="h-full p-6 text-center">
+                    <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-maroon-800/5 text-maroon-800">
+                      <Icon size={22} />
+                    </span>
+                    <h3 className="mt-4 font-display text-base font-semibold text-charcoal-900">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-charcoal-500">{item.text}</p>
+                  </Card>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* AREAS WE SERVE */}
+      <section className="bg-white py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading title={t("home.areasTitle")} subtitle={t("home.areasSubtitle")} />
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {INITIAL_LOCATIONS.map((loc, i) => (
+              <Reveal key={loc.slug} delay={i * 0.08}>
+                <Link
+                  to={`${base}/locations/${loc.slug}`}
+                  className="group flex items-center gap-4 rounded-2xl border border-warmgrey-300/60 bg-ivory-50 p-5 transition-all duration-300 hover:border-gold-500/50 hover:bg-white hover:shadow-card"
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-maroon-800 text-gold-400">
+                    <MapPin size={20} />
+                  </span>
+                  <div>
+                    <p className="font-display font-semibold text-charcoal-900">{lang === "ta" ? AREA_TA[loc.slug] : loc.name}</p>
+                    <p className="text-xs text-charcoal-500">{t("locations.viewProperties")}</p>
+                  </div>
+                  <ArrowRight size={16} className="ml-auto text-charcoal-400 transition-transform group-hover:translate-x-1 group-hover:text-gold-500" />
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TESTIMONIALS TEASER */}
+      <section className="bg-maroon-900 py-20">
+        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+          <SectionHeading dark title={t("home.testimonialsTitle")} subtitle={t("home.testimonialsSubtitle")} />
+          <Reveal delay={0.15}>
+            <p className="mx-auto mt-8 max-w-xl text-white/60">{t("testimonials.empty")}</p>
+            <div className="mt-8">
+              <Button to={`${base}/testimonials`} variant="light">{t("nav.testimonials")}</Button>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="bg-gold-500 py-16">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-4 text-center sm:px-6 lg:px-8">
+          <h2 className="font-display text-3xl font-semibold text-maroon-950 sm:text-4xl">{t("home.ctaTitle")}</h2>
+          <p className="max-w-xl text-maroon-950/80">{t("home.ctaText")}</p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Button to={`${base}/contact`} variant="primary" size="lg">{t("common.contactUs")}</Button>
+            <a
+              href={`tel:${BUSINESS.phonePrimary.replace(/\s/g, "")}`}
+              className="inline-flex items-center gap-2 rounded-full bg-maroon-950 px-8 py-4 text-lg font-medium text-white transition-all duration-300 hover:bg-maroon-800"
+            >
+              <PhoneCall size={18} /> {BUSINESS.phonePrimary}
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

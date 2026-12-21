@@ -81,7 +81,7 @@ export default function Home() {
         <div className="hero-parallax-fast pointer-events-none absolute -right-24 bottom-0 h-[28rem] w-[28rem] rounded-full bg-burgundy-500/20 blur-3xl" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-maroon-950 to-transparent" />
 
-        <div className="relative mx-auto max-w-7xl px-4 pb-40 pt-24 sm:px-6 lg:px-8 lg:pb-44 lg:pt-32">
+        <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-24 sm:px-6 lg:px-8 lg:pb-44 lg:pt-32">
           <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
             {/* Copy */}
             <div>
@@ -203,15 +203,14 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Search — glass card overlapping the fold */}
+        {/* Search — in-flow card on mobile, glass overlay on desktop */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.6 }}
-          className="absolute inset-x-0 bottom-10"
+          className="relative z-10 mx-auto -mt-6 max-w-6xl px-4 sm:px-6 lg:absolute lg:inset-x-0 lg:bottom-10 lg:mt-0 lg:px-8"
         >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="glass rounded-3xl p-5 sm:p-6">
+          <div className="glass rounded-3xl p-5 sm:p-6">
               <div className="mb-4 flex items-center justify-between">
                 <div>
                   <h2 className="font-display text-lg font-semibold text-white">{t("home.searchTitle")}</h2>
@@ -221,7 +220,6 @@ export default function Home() {
               </div>
               <SearchBar dark />
             </div>
-          </div>
         </motion.div>
       </section>
 

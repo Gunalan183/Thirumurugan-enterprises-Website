@@ -5,6 +5,7 @@ import { useLanguage } from "../../context/LanguageContext";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import FloatingWhatsApp from "../shared/FloatingWhatsApp";
+import StructuredData from "../shared/StructuredData";
 
 export default function Layout() {
   const { lang: routeLang } = useParams();
@@ -17,8 +18,15 @@ export default function Layout() {
   }, [routeLang, setLang]);
   return (
     <div className="flex min-h-screen flex-col">
+      <StructuredData />
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-gold-500 focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-maroon-950"
+      >
+        Skip to main content
+      </a>
       <Navbar />
-      <main className="flex-1 pt-20">
+      <main id="main-content" className="flex-1 pt-20">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={location.pathname}

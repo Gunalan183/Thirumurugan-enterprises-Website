@@ -1,29 +1,38 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { LanguageProvider } from "./context/LanguageContext";
 import Layout from "./components/layout/Layout";
-import Home from "./pages/Home/Home";
-import About from "./pages/About/About";
-import Properties from "./pages/Properties/Properties";
-import PropertyDetails from "./pages/PropertyDetails/PropertyDetails";
-import Services from "./pages/Services/Services";
-import Locations from "./pages/Locations/Locations";
-import LocationDetail from "./pages/Locations/LocationDetail";
-import Testimonials from "./pages/Testimonials/Testimonials";
-import FAQ from "./pages/FAQ/FAQ";
-import Contact from "./pages/Contact/Contact";
-import PrivacyPage from "./pages/Privacy/Privacy";
-import TermsPage from "./pages/Terms/Terms";
-import DisclaimerPage from "./pages/Terms/Disclaimer";
-import NotFound from "./pages/NotFound/NotFound";
-import AdminLogin from "./admin/pages/Login";
-import AdminRoute from "./admin/components/AdminRoute";
-import AdminDashboard from "./admin/pages/Dashboard";
-import AdminProperties from "./admin/pages/Properties";
-import AdminPropertyForm from "./admin/pages/PropertyForm";
-import AdminEnquiries from "./admin/pages/Enquiries";
-import AdminTestimonials from "./admin/pages/Testimonials";
-import AdminLocations from "./admin/pages/Locations";
-import AdminSettings from "./admin/pages/Settings";
+const Home = lazy(() => import("./pages/Home/Home"));
+const About = lazy(() => import("./pages/About/About"));
+const Properties = lazy(() => import("./pages/Properties/Properties"));
+const PropertyDetails = lazy(() => import("./pages/PropertyDetails/PropertyDetails"));
+const Services = lazy(() => import("./pages/Services/Services"));
+const Locations = lazy(() => import("./pages/Locations/Locations"));
+const LocationDetail = lazy(() => import("./pages/Locations/LocationDetail"));
+const Testimonials = lazy(() => import("./pages/Testimonials/Testimonials"));
+const FAQ = lazy(() => import("./pages/FAQ/FAQ"));
+const Contact = lazy(() => import("./pages/Contact/Contact"));
+const PrivacyPage = lazy(() => import("./pages/Privacy/Privacy"));
+const TermsPage = lazy(() => import("./pages/Terms/Terms"));
+const DisclaimerPage = lazy(() => import("./pages/Terms/Disclaimer"));
+const NotFound = lazy(() => import("./pages/NotFound/NotFound"));
+
+// Admin bundle is code-split — public visitors never download it.
+const AdminLogin = lazy(() => import("./admin/pages/Login"));
+const AdminRoute = lazy(() => import("./admin/components/AdminRoute"));
+const AdminDashboard = lazy(() => import("./admin/pages/Dashboard"));
+const AdminProperties = lazy(() => import("./admin/pages/Properties"));
+const AdminPropertyForm = lazy(() => import("./admin/pages/PropertyForm"));
+const AdminEnquiries = lazy(() => import("./admin/pages/Enquiries"));
+const AdminTestimonials = lazy(() => import("./admin/pages/Testimonials"));
+const AdminLocations = lazy(() => import("./admin/pages/Locations"));
+const AdminSettings = lazy(() => import("./admin/pages/Settings"));
+
+const adminFallback = (
+  <div className="flex min-h-screen items-center justify-center bg-ivory-100">
+    <div className="h-10 w-10 animate-spin rounded-full border-4 border-maroon-800 border-t-transparent" />
+  </div>
+);
 
 function LangRedirect() {
   return <Navigate to="/en" replace />;
@@ -33,6 +42,7 @@ export default function App() {
   return (
     <LanguageProvider>
       <BrowserRouter>
+        <Suspense fallback={adminFallback}>
         <Routes>
           <Route path="/" element={<LangRedirect />} />
           <Route path="/:lang" element={<Layout />}>
@@ -53,18 +63,19 @@ export default function App() {
           </Route>
           <Route path="*" element={<NotFound />} />
           {/* Admin */}
-          <Route path="/admin/login" element={<AdminLogin />} />
-          <Route path="/admin" element={<AdminRoute />}>
-            <Route index element={<AdminDashboard />} />
-            <Route path="properties" element={<AdminProperties />} />
-            <Route path="properties/new" element={<AdminPropertyForm />} />
-            <Route path="properties/:id/edit" element={<AdminPropertyForm />} />
-            <Route path="enquiries" element={<AdminEnquiries />} />
-            <Route path="testimonials" element={<AdminTestimonials />} />
-            <Route path="locations" element={<AdminLocations />} />
-            <Route path="settings" element={<AdminSettings />} />
+          <Route path="/admin/login" element={<Suspense fallback={adminFallback}><AdminLogin /></Suspense>} />
+          <Route path="/admin" element={<Suspense fallback={adminFallback}><AdminRoute /></Suspense>}>
+            <Route index element={<Suspense fallback={adminFallback}><AdminDashboard /></Suspense>} />
+            <Route path="properties" element={<Suspense fallback={adminFallback}><AdminProperties /></Suspense>} />
+            <Route path="properties/new" element={<Suspense fallback={adminFallback}><AdminPropertyForm /></Suspense>} />
+            <Route path="properties/:id/edit" element={<Suspense fallback={adminFallback}><AdminPropertyForm /></Suspense>} />
+            <Route path="enquiries" element={<Suspense fallback={adminFallback}><AdminEnquiries /></Suspense>} />
+            <Route path="testimonials" element={<Suspense fallback={adminFallback}><AdminTestimonials /></Suspense>} />
+            <Route path="locations" element={<Suspense fallback={adminFallback}><AdminLocations /></Suspense>} />
+            <Route path="settings" element={<Suspense fallback={adminFallback}><AdminSettings /></Suspense>} />
           </Route>
         </Routes>
+        </Suspense>
       </BrowserRouter>
     </LanguageProvider>
   );

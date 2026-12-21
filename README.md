@@ -1,16 +1,56 @@
-# React + Vite
+# THIRUMURUGAN ENTERPRISES — Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Premium bilingual (English / தமிழ்) real estate website for **Thirumurugan Enterprises** — property sale, purchase and rental services in Othiyur, Cheyyur, ECR (East Coast Road), Nainarkuppam and Chengalpattu, Tamil Nadu.
 
-Currently, two official plugins are available:
+**Live stack:** React 19 + Vite + Tailwind CSS v4 + React Router v7 + Supabase (Postgres/Auth/Storage) + Framer Motion + GSAP.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Quick start
 
-## React Compiler
+```bash
+npm install
+cp .env.example .env   # fill in Supabase URL + anon key
+npm run dev            # http://localhost:5173
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Command         | Purpose                    |
+| --------------- | -------------------------- |
+| `npm run dev`   | Dev server (port 5173)     |
+| `npm run build` | Production build → `dist/` |
+| `npm run lint`  | oxlint                     |
+| `npm run preview` | Preview the production build |
 
-## Expanding the Oxlint configuration
+## Project structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```
+src/
+  admin/            # /admin dashboard (auth-guarded, code-split)
+  components/       # shared UI, homepage, properties, forms, layout
+  constants/        # BUSINESS info, property types, locations
+  context/          # LanguageContext (i18n)
+  data/             # devProperties.js — labelled sample data fallback
+  hooks/            # useProperties, usePageTitle (SEO), useAdminAuth
+  i18n/translations/{en,ta}/   # all UI copy, both languages
+  lib/supabase/     # client, queries, auth helpers
+  pages/            # all public pages
+  services/         # properties, enquiries, admin CRUD
+supabase/migrations/  # 0001 schema, 0002 RLS + storage
+public/             # favicon, robots.txt, sitemap.xml
+vercel.json         # security headers + SPA rewrite
+```
+
+## Key features
+
+- **Bilingual** — `/en/*` and `/ta/*` routes; language synced to URL, persisted in localStorage; Noto Sans Tamil typography
+- **SEO** — per-page title/description/OG/canonical/hreflang, LocalBusiness + FAQPage JSON-LD, keywords/geo meta, sitemap + robots
+- **Admin dashboard** — `/admin` (login required): properties CRUD with bilingual fields + image upload, enquiries workflow, testimonials moderation, locations, settings
+- **Business integrations** — 2 WhatsApp numbers, click-to-call, email, enquiry form → Supabase (honeypot + time-trap + rate limit), Google Maps embed
+- **Data layer** — live Supabase when configured; labelled dev samples otherwise (`DevDataNotice` badge hides when live)
+
+## Documentation
+
+- `SUPABASE_SETUP.md` — database setup, migrations, admin user creation
+- `DEPLOYMENT.md` — Vercel deployment, env vars, post-launch SEO checklist
+
+## Environment variables
+
+See `.env.example`. Only the **anon/publishable** key goes in the frontend — never commit `.env` or any service-role key.

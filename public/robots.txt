@@ -2,5 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-# Update with your production domain at deploy time (Phase 10).
-# Sitemap: https://YOUR-DOMAIN.com/sitemap.xml
+Sitemap: https://thirumurugan-enterprises.vercel.app/sitemap.xml

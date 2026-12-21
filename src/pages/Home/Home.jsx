@@ -3,9 +3,9 @@ import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, Award, Handshake, HeartHandshake, MapPin, MessageSquareText, PhoneCall, ShieldCheck } from "lucide-react";
+import { ArrowRight, Award, Handshake, HeartHandshake, MapPin, MessageSquareText, PhoneCall, Search, ShieldCheck } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
-import { BUSINESS, INITIAL_LOCATIONS } from "../../constants/business";
+import { BUSINESS, INITIAL_LOCATIONS, PROPERTY_TYPES, LISTING_TYPES } from "../../constants/business";
 import { useProperties } from "../../hooks/useProperties";
 import SearchBar from "../../components/homepage/SearchBar";
 import PropertyCard from "../../components/properties/PropertyCard";
@@ -64,64 +64,163 @@ export default function Home() {
   return (
     <div>
       {/* HERO */}
-      <section ref={heroRef} className="relative overflow-hidden bg-maroon-800">
+      <section ref={heroRef} className="relative overflow-hidden bg-maroon-950">
+        {/* Layered backdrop: deep gradient + fine grid + gold glow */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_15%_0%,rgba(198,165,107,0.16),transparent_50%),radial-gradient(ellipse_at_85%_100%,rgba(143,38,61,0.55),transparent_55%),linear-gradient(180deg,#3d1019_0%,#4a1420_55%,#2c0d16_100%)]" />
+        <div
+          className="absolute inset-0 opacity-[0.13]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
+            backgroundSize: "56px 56px",
+            maskImage: "radial-gradient(ellipse at 30% 20%, black 30%, transparent 75%)",
+            WebkitMaskImage: "radial-gradient(ellipse at 30% 20%, black 30%, transparent 75%)",
+          }}
+        />
         {/* Parallax decorative layers */}
         <div className="hero-parallax-slow pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-gold-500/10 blur-3xl" />
         <div className="hero-parallax-fast pointer-events-none absolute -right-24 bottom-0 h-[28rem] w-[28rem] rounded-full bg-burgundy-500/20 blur-3xl" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-maroon-800/90 to-transparent" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(198,165,107,0.22),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(143,38,61,0.5),transparent_60%)]" />
-        <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-20 sm:px-6 lg:px-8 lg:pb-32 lg:pt-28">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-sm font-semibold uppercase tracking-[0.3em] text-gold-400"
-          >
-            {BUSINESS.nameDisplay} · {BUSINESS.primaryLocation}
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-5 max-w-4xl font-display text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-6xl"
-          >
-            {t("home.heroTitle")}
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.25 }}
-            className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85"
-          >
-            {t("home.heroDescription")}
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.4 }}
-            className="mt-8 flex flex-wrap gap-4"
-          >
-            <Button to={`${base}/properties`} variant="gold" size="lg">
-              {t("common.exploreProperties")} <ArrowRight size={18} />
-            </Button>
-            <Button to={`${base}/contact`} variant="light" size="lg">
-              {t("common.contactUs")}
-            </Button>
-          </motion.div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-maroon-950 to-transparent" />
+
+        <div className="relative mx-auto max-w-7xl px-4 pb-40 pt-24 sm:px-6 lg:px-8 lg:pb-44 lg:pt-32">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+            {/* Copy */}
+            <div>
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="inline-flex items-center gap-3"
+              >
+                <span className="h-px w-10 bg-gold-500" />
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-400 sm:text-sm">
+                  {BUSINESS.nameDisplay} · {BUSINESS.primaryLocation}
+                </p>
+              </motion.div>
+
+              <motion.h1
+                initial={{ opacity: 0, y: 28 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                className="mt-6 font-display text-4xl font-semibold leading-[1.12] text-white sm:text-5xl lg:text-[4.2rem]"
+              >
+                {t("home.heroTitle")}
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.25 }}
+                className="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg"
+              >
+                {t("home.heroDescription")}
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.4 }}
+                className="mt-9 flex flex-wrap items-center gap-4"
+              >
+                <Button to={`${base}/properties`} variant="gold" size="lg">
+                  {t("common.exploreProperties")} <ArrowRight size={18} />
+                </Button>
+                <Button to={`${base}/contact`} variant="light" size="lg">
+                  {t("common.contactUs")}
+                </Button>
+              </motion.div>
+
+              {/* Trust chips */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.8, delay: 0.6 }}
+                className="mt-10 flex flex-wrap gap-x-7 gap-y-3"
+              >
+                {[
+                  { icon: ShieldCheck, label: whyItems[0]?.title || "Personal Assistance" },
+                  { icon: MapPin, label: "Othiyur · Cheyyur · ECR" },
+                  { icon: PhoneCall, label: BUSINESS.phonePrimary },
+                ].map(({ icon: Icon, label }) => (
+                  <span key={label} className="flex items-center gap-2 text-sm text-white/70">
+                    <Icon size={15} className="text-gold-400" />
+                    {label}
+                  </span>
+                ))}
+              </motion.div>
+            </div>
+
+            {/* Showcase card */}
+            <motion.div
+              initial={{ opacity: 0, y: 40, rotate: 2 }}
+              animate={{ opacity: 1, y: 0, rotate: 0 }}
+              transition={{ duration: 0.9, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="relative hidden lg:block"
+            >
+              <div className="glass overflow-hidden rounded-3xl">
+                <div className="relative h-64 overflow-hidden">
+                  <img
+                    src="https://picsum.photos/seed/te-hero-estate/900/600"
+                    alt="Premium property"
+                    className="h-full w-full object-cover"
+                    loading="eager"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-maroon-950/80 via-transparent to-transparent" />
+                  <span className="absolute left-4 top-4 rounded-full bg-gold-500 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-maroon-950">
+                    {lang === "ta" ? LISTING_TYPES[0].ta : LISTING_TYPES[0].en}
+                  </span>
+                  <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                    <div>
+                      <p className="text-[11px] uppercase tracking-widest text-gold-300">Othiyur · ECR</p>
+                      <p className="font-display text-lg font-semibold text-white">
+                        {lang === "ta" ? PROPERTY_TYPES[0].ta : PROPERTY_TYPES[0].en}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between bg-white/[0.06] px-5 py-4">
+                  <div className="flex gap-6 text-sm text-white/80">
+                    <span><strong className="text-gold-400">2,400</strong> sqft</span>
+                    <span><strong className="text-gold-400">18 ft</strong> road</span>
+                  </div>
+                  <span className="text-sm font-semibold text-gold-400">₹45L</span>
+                </div>
+              </div>
+              {/* Floating accent card */}
+              <motion.div
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                className="glass absolute -bottom-8 -left-10 flex items-center gap-3 rounded-2xl px-5 py-4"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold-500/20">
+                  <Handshake size={20} className="text-gold-400" />
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-white">{t("home.servicesTitle")}</p>
+                  <p className="text-xs text-white/60">Sale · Purchase · Rental</p>
+                </div>
+              </motion.div>
+            </motion.div>
+          </div>
         </div>
 
-        {/* Search */}
+        {/* Search — glass card overlapping the fold */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.55 }}
-          className="relative mx-auto -mt-14 max-w-6xl px-4 pb-16 sm:px-6 lg:px-8"
+          transition={{ duration: 0.7, delay: 0.6 }}
+          className="absolute inset-x-0 bottom-0"
         >
-          <div className="rounded-3xl border border-warmgrey-300/60 bg-white p-6 shadow-card lg:p-8">
-            <h2 className="font-display text-xl font-semibold text-charcoal-900">{t("home.searchTitle")}</h2>
-            <p className="mt-1 text-sm text-charcoal-500">{t("home.searchSubtitle")}</p>
-            <div className="mt-5">
-              <SearchBar />
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="glass rounded-3xl p-5 sm:p-6">
+              <div className="mb-4 flex items-center justify-between">
+                <div>
+                  <h2 className="font-display text-lg font-semibold text-white">{t("home.searchTitle")}</h2>
+                  <p className="text-xs text-white/60">{t("home.searchSubtitle")}</p>
+                </div>
+                <Search size={20} className="text-gold-400" />
+              </div>
+              <SearchBar dark />
             </div>
           </div>
         </motion.div>

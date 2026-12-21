@@ -209,7 +209,7 @@ export default function Home() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.6 }}
-          className="absolute inset-x-0 bottom-0"
+          className="absolute inset-x-0 bottom-10"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="glass rounded-3xl p-5 sm:p-6">

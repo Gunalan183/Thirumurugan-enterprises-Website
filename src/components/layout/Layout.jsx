@@ -26,7 +26,7 @@ export default function Layout() {
         Skip to main content
       </a>
       <Navbar />
-      <main id="main-content" className="flex-1 pt-20">
+      <main id="main-content" className="flex-1">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={location.pathname}

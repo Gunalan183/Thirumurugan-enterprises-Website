@@ -47,7 +47,7 @@ export default function Navbar() {
     } ${isActive ? "bg-white/10" : "hover:bg-white/5"}`;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-maroon-950 via-maroon-950/85 to-maroon-950/40 px-3 pb-6 pt-2.5 backdrop-blur-sm sm:px-5 sm:pb-8 sm:pt-3">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-2.5 sm:px-5 sm:pt-3">
       <motion.div
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -95,14 +95,16 @@ export default function Navbar() {
           <LanguageSwitcher lang={lang} setLang={setLang} t={t} compact />
           <a
             href={`tel:${BUSINESS.phonePrimary.replace(/\s/g, "")}`}
-            className="flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-gold-300"
+            className="flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium whitespace-nowrap text-white/85 transition-colors hover:bg-white/10 hover:text-gold-300"
           >
             <Phone size={16} />
-            <span className="hidden xl:inline">{BUSINESS.phonePrimary}</span>
+            {BUSINESS.phonePrimary}
           </a>
-          <Button to={`${base}/contact`} variant="gold" size="sm">
-            {t("nav.enquireNow")}
-          </Button>
+          <span className="hidden xl:block">
+            <Button to={`${base}/contact`} variant="gold" size="sm">
+              {t("nav.enquireNow")}
+            </Button>
+          </span>
         </div>
 
         {/* Mobile toggle */}

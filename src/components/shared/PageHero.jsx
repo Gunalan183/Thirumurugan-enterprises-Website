@@ -10,7 +10,7 @@ export default function PageHero({ title, subtitle, crumbs = [] }) {
   return (
     <section className="relative overflow-hidden bg-maroon-800">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(198,165,107,0.15),transparent_55%)]" />
-      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-28 sm:px-6 lg:px-8 lg:pb-16 lg:pt-32">
         <nav aria-label={t("common.breadcrumb")} className="mb-4 flex items-center gap-1.5 text-xs text-white/60">
           <Link to={base} className="flex items-center gap-1 transition-colors hover:text-gold-400">
             <Home size={13} /> {t("common.home")}

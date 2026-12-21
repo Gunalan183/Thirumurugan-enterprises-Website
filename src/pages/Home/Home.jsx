@@ -208,21 +208,12 @@ export default function Home() {
       {/* FEATURED PROPERTIES */}
       <section className="bg-ivory-100 pb-20 pt-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-center text-center">
-            <div className="max-w-2xl">
-              <div className="flex items-center justify-center gap-4">
-                <span className="h-px w-12 bg-gradient-to-r from-transparent to-gold-500" />
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-burgundy-600">
-                  {lang === "ta" ? "சிறப்பம்சங்கள்" : "Featured"}
-                </p>
-                <span className="h-px w-12 bg-gradient-to-l from-transparent to-gold-500" />
-              </div>
-              <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-charcoal-900 sm:text-4xl">
-                {t("home.featuredProperties")}
-              </h2>
-              <div className="mx-auto mt-3 h-px w-24 bg-gradient-to-r from-gold-500 to-gold-300" />
-              <p className="mt-4 text-base leading-relaxed text-charcoal-500">{t("home.featuredSubtitle")}</p>
-            </div>
+          <div className="flex flex-col items-center">
+            <SectionHeading
+              eyebrow={lang === "ta" ? "சிறப்பம்சங்கள்" : "Featured"}
+              title={t("home.featuredProperties")}
+              subtitle={t("home.featuredSubtitle")}
+            />
             <Button to={`${base}/properties`} variant="outline" size="sm" className="mt-6">
               {t("nav.properties")} <ArrowRight size={15} />
             </Button>
@@ -278,7 +269,7 @@ export default function Home() {
       {/* SERVICES */}
       <section className="mx-3 mt-6 overflow-hidden rounded-[2rem] bg-maroon-800 py-20 sm:mx-6 lg:mx-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading dark title={t("home.servicesTitle")} subtitle={t("home.servicesSubtitle")} />
+          <SectionHeading dark eyebrow={lang === "ta" ? "சேவைகள்" : "What We Do"} title={t("home.servicesTitle")} subtitle={t("home.servicesSubtitle")} />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {SERVICES.map((s, i) => {
               const data = services[s.key];
@@ -310,7 +301,7 @@ export default function Home() {
       {/* WHY CHOOSE US */}
       <section className="bg-ivory-100 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading title={t("home.whyTitle")} subtitle={t("home.whySubtitle")} />
+          <SectionHeading eyebrow={lang === "ta" ? "எங்கள் வாக்குறுதி" : "Our Promise"} title={t("home.whyTitle")} subtitle={t("home.whySubtitle")} />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
             {whyItems.map((item, i) => {
               const Icon = WHY_ICONS[i] || Handshake;
@@ -333,7 +324,7 @@ export default function Home() {
       {/* AREAS WE SERVE */}
       <section className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading title={t("home.areasTitle")} subtitle={t("home.areasSubtitle")} />
+          <SectionHeading eyebrow={lang === "ta" ? "சேவை பகுதி" : "Coverage"} title={t("home.areasTitle")} subtitle={t("home.areasSubtitle")} />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {INITIAL_LOCATIONS.map((loc, i) => (
               <Reveal key={loc.slug} delay={i * 0.08}>
@@ -359,7 +350,7 @@ export default function Home() {
       {/* TESTIMONIALS TEASER */}
       <section className="bg-maroon-900 py-20">
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <SectionHeading dark title={t("home.testimonialsTitle")} subtitle={t("home.testimonialsSubtitle")} />
+          <SectionHeading dark eyebrow={lang === "ta" ? "வாடிக்கையாளர் கருத்துகள்" : "Client Stories"} title={t("home.testimonialsTitle")} subtitle={t("home.testimonialsSubtitle")} />
           <Reveal delay={0.15}>
             <p className="mx-auto mt-8 max-w-xl text-white/60">{t("testimonials.empty")}</p>
             <div className="mt-8">

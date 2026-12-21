@@ -81,7 +81,7 @@ export default function Home() {
         <div className="hero-parallax-fast pointer-events-none absolute -right-24 bottom-0 h-[28rem] w-[28rem] rounded-full bg-burgundy-500/20 blur-3xl" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-maroon-950 to-transparent" />
 
-        <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-24 sm:px-6 lg:px-8 lg:pb-44 lg:pt-32">
+        <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-24 sm:px-6 lg:px-8 lg:pt-32">
           <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
             {/* Copy */}
             <div>
@@ -129,24 +129,6 @@ export default function Home() {
                 </Button>
               </motion.div>
 
-              {/* Trust chips */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.8, delay: 0.6 }}
-                className="mt-10 flex flex-wrap gap-x-7 gap-y-3"
-              >
-                {[
-                  { icon: ShieldCheck, label: whyItems[0]?.title || "Personal Assistance" },
-                  { icon: MapPin, label: "Othiyur · Cheyyur · ECR" },
-                  { icon: PhoneCall, label: BUSINESS.phonePrimary },
-                ].map(({ icon: Icon, label }) => (
-                  <span key={label} className="flex items-center gap-2 text-sm text-white/70">
-                    <Icon size={15} className="text-gold-400" />
-                    {label}
-                  </span>
-                ))}
-              </motion.div>
             </div>
 
             {/* Showcase card */}
@@ -203,12 +185,12 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Search — in-flow card on mobile, glass overlay on desktop */}
+        {/* Search — in-flow glass card below hero copy */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.6 }}
-          className="relative z-10 mx-auto -mt-6 max-w-6xl px-4 sm:px-6 lg:absolute lg:inset-x-0 lg:bottom-10 lg:mt-0 lg:px-8"
+          className="relative z-10 mx-auto -mt-2 max-w-6xl px-4 pb-14 sm:px-6 lg:px-8"
         >
           <div className="glass rounded-3xl p-5 sm:p-6">
               <div className="mb-4 flex items-center justify-between">

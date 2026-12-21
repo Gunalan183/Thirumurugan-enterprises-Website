@@ -350,8 +350,8 @@ export default function Home() {
       </section>
 
       {/* TESTIMONIALS TEASER */}
-      <section className="relative mx-3 mt-6 overflow-hidden rounded-[2rem] bg-gradient-to-br from-burgundy-600 via-maroon-800 to-maroon-950 py-20 sm:mx-6 lg:mx-8">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(198,165,107,0.16),transparent_55%)]" />
+      <section className="relative mx-3 mt-6 overflow-hidden rounded-[2rem] bg-gradient-to-br from-charcoal-900 via-[#2e2a33] to-charcoal-700 py-20 sm:mx-6 lg:mx-8">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(198,165,107,0.18),transparent_55%)]" />
         <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-gold-500/10 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
           <SectionHeading dark eyebrow={lang === "ta" ? "வாடிக்கையாளர் கருத்துகள்" : "Client Stories"} title={t("home.testimonialsTitle")} subtitle={t("home.testimonialsSubtitle")} />

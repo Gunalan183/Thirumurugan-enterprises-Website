@@ -227,7 +227,7 @@ export default function Home() {
       </section>
 
       {/* FEATURED PROPERTIES */}
-      <section className="bg-ivory-100 py-20">
+      <section className="bg-ivory-100 pb-20 pt-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <DevDataNotice visible={source === "dev"} />
           <SectionHeading

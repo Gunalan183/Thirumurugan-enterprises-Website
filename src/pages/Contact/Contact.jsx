@@ -85,16 +85,16 @@ export default function Contact() {
               <div className="relative">
                 <h2 className="font-display text-2xl font-semibold">{t("contact.title")}</h2>
                 <div className="mt-2 h-px w-16 bg-gradient-to-r from-gold-400 to-transparent" />
-                <ul className="mt-7 space-y-5">
+                <ul className="mt-7 grid gap-x-6 gap-y-5 sm:grid-cols-2">
                   {infoItems.map((item) => (
-                    <li key={item.label} className="flex items-start gap-4">
+                    <li key={item.label} className="flex items-start gap-3.5">
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-gold-400 ring-1 ring-white/15">
                         <item.icon size={18} />
                       </span>
                       <div className="min-w-0">
                         <p className="text-[11px] font-semibold uppercase tracking-wider text-white/50">{item.label}</p>
                         {item.href ? (
-                          <a href={item.href} className="mt-0.5 block break-words text-sm font-medium text-white/90 transition-colors hover:text-gold-300">
+                          <a href={item.href} className="mt-0.5 block break-all text-sm font-medium text-white/90 transition-colors hover:text-gold-300">
                             {item.value}
                           </a>
                         ) : (

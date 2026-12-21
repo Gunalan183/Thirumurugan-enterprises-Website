@@ -7,9 +7,8 @@ import { useProperties } from "../../hooks/useProperties";
 import PropertyCard from "../../components/properties/PropertyCard";
 import PropertyFilters from "../../components/properties/PropertyFilters";
 import PageHero from "../../components/shared/PageHero";
-import DevDataNotice from "../../components/shared/DevDataNotice";
-import Reveal from "../../components/animations/Reveal";
 import { usePageTitle } from "../../hooks/usePageTitle";
+import Reveal from "../../components/animations/Reveal";
 
 const EMPTY_FILTERS = {
   listingType: "all",
@@ -34,7 +33,7 @@ export default function Properties() {
   }));
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
-  const { properties, source } = useProperties();
+  const { properties } = useProperties();
   const results = useMemo(() => filterPropertyList(properties, filters), [properties, filters]);
 
   usePageTitle(
@@ -57,7 +56,6 @@ export default function Properties() {
         crumbs={[{ label: t("properties.title") }]}
       />
       <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
-        <DevDataNotice visible={source === "dev"} />
         <div className="lg:grid lg:grid-cols-[280px_1fr] lg:gap-8">
           {/* Desktop filters */}
           <aside className="hidden lg:block">

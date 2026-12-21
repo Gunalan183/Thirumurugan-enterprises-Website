@@ -131,6 +131,23 @@ export default function Footer() {
         </div>
       </div>
 
+      {/* Map */}
+      <div className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
+        <div className="overflow-hidden rounded-2xl border border-white/10">
+          <iframe
+            src={BUSINESS.mapEmbedUrl}
+            title="Thirumurugan Enterprises Business Location"
+            width="100%"
+            height="220"
+            style={{ border: 0, display: "block" }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            className="h-[200px] w-full sm:h-[220px]"
+          />
+        </div>
+      </div>
+
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-white/60 sm:flex-row sm:px-6 lg:px-8">
           <p>

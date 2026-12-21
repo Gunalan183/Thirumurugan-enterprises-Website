@@ -1,10 +1,9 @@
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Building2, LandPlot, MapPin, Maximize2 } from "lucide-react";
+import { ArrowUpRight, Building2, LandPlot, MapPin, Maximize2 } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
 import { PROPERTY_TYPES, BUSINESS, propertyWhatsAppMessage, whatsappLink } from "../../constants/business";
 import { formatArea, formatPrice, getPropertyText } from "../../lib/utils/format";
-import Button from "../ui/Button";
 
 const TYPE_ICONS = {
   residential_plot: LandPlot,
@@ -29,85 +28,106 @@ export default function PropertyCard({ property }) {
     BUSINESS.whatsappNumbers[0],
     propertyWhatsAppMessage(text.title, detailUrl, lang)
   );
+  const locationName = lang === "ta" ? property.locationNameTa : property.locationName;
 
   return (
     <motion.article
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-warmgrey-300/60 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover"
-      whileHover={{ y: -4 }}
+      className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-[0_8px_32px_rgb(37_35_41/0.08)] ring-1 ring-warmgrey-300/50 transition-shadow duration-500 hover:shadow-[0_24px_56px_rgb(37_35_41/0.16)]"
+      whileHover={{ y: -6 }}
+      transition={{ type: "spring", stiffness: 300, damping: 24 }}
     >
       {/* Image */}
-      <Link to={`${base}/properties/${property.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-ivory-200">
+      <Link to={`${base}/properties/${property.slug}`} className="relative block aspect-[16/10] overflow-hidden bg-maroon-900">
         <img
           src={property.images[0]}
           alt={text.title}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
         />
-        <div className="absolute left-3 top-3 flex gap-2">
-          <span className={`rounded-full px-3 py-1 text-xs font-semibold ${
-            property.listingType === "rent" ? "bg-gold-500 text-maroon-950" : "bg-maroon-800 text-white"
+        <div className="absolute inset-0 bg-gradient-to-t from-maroon-950/70 via-maroon-950/10 to-transparent opacity-90 transition-opacity duration-500" />
+
+        {/* Badges */}
+        <div className="absolute left-4 top-4 flex gap-2">
+          <span className={`rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest backdrop-blur-md ${
+            property.listingType === "rent"
+              ? "bg-gold-500 text-maroon-950"
+              : "bg-white/15 text-white ring-1 ring-white/30"
           }`}>
             {property.listingType === "rent" ? t("common.forRent") : t("common.forSale")}
           </span>
           {property.isFeatured && (
-            <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-burgundy-600 backdrop-blur">
+            <span className="rounded-full bg-gold-500/90 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-maroon-950 backdrop-blur-md">
               {t("common.featured")}
             </span>
           )}
         </div>
         {property.status !== "available" && (
-          <span className="absolute right-3 top-3 rounded-full bg-charcoal-900/80 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
+          <span className="absolute right-4 top-4 rounded-full bg-charcoal-900/70 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-white backdrop-blur-md">
             {t(`common.${property.status}`)}
           </span>
         )}
+
+        {/* Price overlay */}
+        <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+          <div>
+            {price && (
+              <p className="font-display text-2xl font-bold text-white drop-shadow-lg">
+                {price}
+                {property.listingType === "rent" && (
+                  <span className="ml-1 text-xs font-sans font-medium text-white/70">{t("common.perMonth")}</span>
+                )}
+              </p>
+            )}
+            {!price && <p className="font-display text-xl font-semibold text-white">{t("common.onRequest")}</p>}
+          </div>
+          <span className="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md ring-1 ring-white/20">
+            <Maximize2 size={12} className="text-gold-400" />
+            {formatArea(property.area, property.areaUnit, lang)}
+          </span>
+        </div>
       </Link>
 
       {/* Body */}
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-6">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-lg font-semibold leading-snug text-charcoal-900 line-clamp-2">
-            <Link to={`${base}/properties/${property.slug}`} className="hover:text-burgundy-600 transition-colors">
+          <h3 className="font-display text-xl font-semibold leading-snug text-charcoal-900 transition-colors group-hover:text-maroon-800">
+            <Link to={`${base}/properties/${property.slug}`}>
               {text.title}
             </Link>
           </h3>
-          <TypeIcon size={20} className="mt-1 shrink-0 text-gold-500" />
+          <span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ivory-100 text-gold-600 transition-colors group-hover:bg-gold-500 group-hover:text-maroon-950">
+            <TypeIcon size={17} />
+          </span>
         </div>
 
-        <p className="mt-1.5 flex items-center gap-1.5 text-sm text-charcoal-500">
-          <MapPin size={14} className="text-burgundy-600" />
+        <p className="mt-2 flex items-center gap-1.5 text-sm text-charcoal-500">
+          <MapPin size={14} className="shrink-0 text-burgundy-600" />
           <span className="line-clamp-1">
-            {lang === "ta" ? property.locationNameTa : property.locationName}
+            {locationName}
             {property.address ? `, ${property.address}` : ""}
           </span>
         </p>
 
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-charcoal-700">
-          {price ? (
-            <span className="font-semibold text-maroon-800">
-              {price}
-              {property.listingType === "rent" && <span className="text-xs font-normal text-charcoal-500">{t("common.perMonth")}</span>}
-            </span>
-          ) : (
-            <span className="font-semibold text-maroon-800">{t("common.onRequest")}</span>
-          )}
-          <span className="flex items-center gap-1">
-            <Maximize2 size={14} className="text-gold-500" />
-            {formatArea(property.area, property.areaUnit, lang)}
-          </span>
-          <span className="rounded-full bg-ivory-100 px-2.5 py-0.5 text-xs font-medium text-charcoal-700">
+        <div className="mt-3">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-500/30 bg-gold-500/10 px-3 py-1 text-xs font-semibold text-maroon-800">
             {typeLabel}
           </span>
         </div>
 
-        <div className="mt-4 flex items-center gap-2 border-t border-warmgrey-300/60 pt-4">
-          <Button to={`${base}/properties/${property.slug}`} variant="outline" size="sm" className="flex-1">
+        {/* Footer */}
+        <div className="mt-auto flex items-center gap-3 pt-6">
+          <Link
+            to={`${base}/properties/${property.slug}`}
+            className="group/btn flex flex-1 items-center justify-center gap-1.5 rounded-full bg-maroon-800 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-maroon-700"
+          >
             {t("common.viewDetails")}
-          </Button>
+            <ArrowUpRight size={15} className="transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+          </Link>
           <a
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-white transition-transform hover:scale-105"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_4px_14px_rgb(37_211_102/0.4)] transition-transform duration-300 hover:scale-110"
             aria-label={t("common.whatsappEnquiry")}
             title={t("common.whatsappEnquiry")}
           >

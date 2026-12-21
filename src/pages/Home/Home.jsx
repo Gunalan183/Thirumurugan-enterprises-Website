@@ -13,7 +13,6 @@ import SectionHeading from "../../components/shared/SectionHeading";
 import Reveal from "../../components/animations/Reveal";
 import Button from "../../components/ui/Button";
 import Card from "../../components/ui/Card";
-import DevDataNotice from "../../components/shared/DevDataNotice";
 import { usePageTitle } from "../../hooks/usePageTitle";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -33,7 +32,7 @@ export default function Home() {
   const { lang: routeLang } = useParams();
   const heroRef = useRef(null);
   const base = `/${routeLang || lang}`;
-  const { properties, source } = useProperties();
+  const { properties } = useProperties();
   const featured = properties.filter((p) => p.isFeatured && p.status === "available").slice(0, 3);
   const services = t("servicesPage.items");
   const whyItems = t("home.whyItems");
@@ -229,11 +228,15 @@ export default function Home() {
       {/* FEATURED PROPERTIES */}
       <section className="bg-ivory-100 pb-20 pt-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <DevDataNotice visible={source === "dev"} />
-          <SectionHeading
-            title={t("home.featuredProperties")}
-            subtitle={t("home.featuredSubtitle")}
-          />
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading
+              title={t("home.featuredProperties")}
+              subtitle={t("home.featuredSubtitle")}
+            />
+            <Button to={`${base}/properties`} variant="outline" size="sm" className="mb-2 shrink-0">
+              {t("nav.properties")} <ArrowRight size={15} />
+            </Button>
+          </div>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((p, i) => (
               <Reveal key={p.slug} delay={i * 0.1}>
@@ -244,11 +247,6 @@ export default function Home() {
           {featured.length === 0 && (
             <p className="mt-8 text-center text-charcoal-500">{t("home.noProperties")}</p>
           )}
-          <div className="mt-10 text-center">
-            <Button to={`${base}/properties`} variant="outline">
-              {t("nav.properties")} <ArrowRight size={16} />
-            </Button>
-          </div>
         </div>
       </section>
 

@@ -52,7 +52,7 @@ export default function Navbar() {
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className={`glass glass-sheen mx-auto flex max-w-6xl items-center justify-between gap-4 overflow-hidden rounded-2xl px-4 py-2.5 transition-all duration-500 sm:px-6 ${
+        className={`glass-dark glass-sheen mx-auto flex max-w-6xl items-center justify-between gap-4 overflow-hidden rounded-2xl px-4 py-2.5 transition-all duration-500 sm:px-6 ${
           scrolled ? "shadow-[0_16px_48px_rgb(10_4_8/0.45)]" : ""
         }`}
       >
@@ -124,7 +124,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.28, ease: "easeOut" }}
-            className="glass glass-sheen mx-auto mt-2 max-w-6xl overflow-hidden rounded-2xl px-4 py-4 lg:hidden"
+            className="glass-dark glass-sheen mx-auto mt-2 max-w-6xl overflow-hidden rounded-2xl px-4 py-4 lg:hidden"
             aria-label="Mobile navigation"
           >
             <div className="space-y-1">

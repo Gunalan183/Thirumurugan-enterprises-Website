@@ -42,36 +42,37 @@ export default function Navbar() {
   }, [open]);
 
   const linkClass = ({ isActive }) =>
-    `relative px-3 py-2 text-sm font-medium tracking-wide transition-colors duration-300 ${
-      isActive ? "text-gold-400" : "text-white/85 hover:text-white"
-    }`;
+    `relative rounded-full px-4 py-2 text-sm font-medium tracking-wide transition-colors duration-300 ${
+      isActive ? "text-gold-300" : "text-white/80 hover:text-white"
+    } ${isActive ? "bg-white/10" : "hover:bg-white/5"}`;
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-maroon-900/95 backdrop-blur-md shadow-lg shadow-maroon-950/20 py-2"
-          : "bg-gradient-to-b from-maroon-950/80 to-transparent py-4"
-      }`}
-    >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+      <motion.div
+        initial={{ y: -80, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className={`glass glass-sheen mx-auto flex max-w-6xl items-center justify-between gap-4 overflow-hidden rounded-2xl px-4 py-2.5 transition-all duration-500 sm:px-6 ${
+          scrolled ? "shadow-[0_16px_48px_rgb(10_4_8/0.45)]" : ""
+        }`}
+      >
         {/* Logo */}
         <Link to={base} className="flex items-center gap-3 group">
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gold-500 text-maroon-950 transition-transform duration-300 group-hover:scale-105">
-            <Building2 size={22} strokeWidth={2.2} />
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-gold-400 to-gold-500 text-maroon-950 shadow-[0_4px_14px_rgb(198_165_107/0.4)] transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
+            <Building2 size={20} strokeWidth={2.2} />
           </span>
           <span className="leading-tight">
             <span className="block font-display text-lg font-semibold tracking-wide text-white">
               Thirumurugan
             </span>
-            <span className="block text-[11px] font-medium uppercase tracking-[0.25em] text-gold-400">
+            <span className="block text-[10px] font-semibold uppercase tracking-[0.28em] text-gold-400">
               Enterprises
             </span>
           </span>
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Main navigation">
           {NAV_ITEMS.map((item) => (
             <NavLink key={item.key} to={`${base}${item.to}`} className={linkClass} end={item.to === ""}>
               {({ isActive }) => (
@@ -80,7 +81,7 @@ export default function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="nav-underline"
-                      className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gold-500"
+                      className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-gold-400 to-gold-300"
                     />
                   )}
                 </>
@@ -94,7 +95,7 @@ export default function Navbar() {
           <LanguageSwitcher lang={lang} setLang={setLang} t={t} compact />
           <a
             href={`tel:${BUSINESS.phonePrimary.replace(/\s/g, "")}`}
-            className="flex items-center gap-2 text-sm font-medium text-white/85 transition-colors hover:text-gold-400"
+            className="flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-gold-300"
           >
             <Phone size={16} />
             <span className="hidden xl:inline">{BUSINESS.phonePrimary}</span>
@@ -106,35 +107,35 @@ export default function Navbar() {
 
         {/* Mobile toggle */}
         <button
-          className="rounded-lg p-2 text-white lg:hidden"
+          className="rounded-xl p-2 text-white transition-colors hover:bg-white/10 lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? t("nav.close") : t("nav.menu")}
           aria-expanded={open}
         >
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>
-      </div>
+      </motion.div>
 
       {/* Mobile menu */}
       <AnimatePresence>
         {open && (
           <motion.nav
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="overflow-hidden border-t border-white/10 bg-maroon-900/98 backdrop-blur-md lg:hidden"
+            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.98 }}
+            transition={{ duration: 0.28, ease: "easeOut" }}
+            className="glass glass-sheen mx-auto mt-2 max-w-6xl overflow-hidden rounded-2xl px-4 py-4 lg:hidden"
             aria-label="Mobile navigation"
           >
-            <div className="space-y-1 px-4 py-4">
+            <div className="space-y-1">
               {NAV_ITEMS.map((item) => (
                 <NavLink
                   key={item.key}
                   to={`${base}${item.to}`}
                   end={item.to === ""}
                   className={({ isActive }) =>
-                    `block rounded-lg px-4 py-3 text-base font-medium transition-colors ${
-                      isActive ? "bg-gold-500/15 text-gold-400" : "text-white/90 hover:bg-white/5"
+                    `block rounded-xl px-4 py-3 text-base font-medium transition-colors ${
+                      isActive ? "bg-gold-500/20 text-gold-300" : "text-white/90 hover:bg-white/5"
                     }`
                   }
                 >
@@ -173,7 +174,7 @@ function LanguageSwitcher({ lang, setLang, t }) {
 
   return (
     <div
-      className="flex items-center rounded-full border border-white/20 p-0.5 text-xs font-semibold"
+      className="flex items-center rounded-full border border-white/20 bg-white/5 p-0.5 text-xs font-semibold backdrop-blur-md"
       role="group"
       aria-label={t("common.language")}
     >
@@ -186,7 +187,7 @@ function LanguageSwitcher({ lang, setLang, t }) {
           onClick={() => switchLang(l.code)}
           aria-pressed={lang === l.code}
           className={`rounded-full px-2.5 py-1 transition-all duration-300 ${
-            lang === l.code ? "bg-gold-500 text-maroon-950" : "text-white/70 hover:text-white"
+            lang === l.code ? "bg-gold-500 text-maroon-950 shadow" : "text-white/70 hover:text-white"
           }`}
         >
           {l.label}

@@ -15,6 +15,15 @@ import PrivacyPage from "./pages/Privacy/Privacy";
 import TermsPage from "./pages/Terms/Terms";
 import DisclaimerPage from "./pages/Terms/Disclaimer";
 import NotFound from "./pages/NotFound/NotFound";
+import AdminLogin from "./admin/pages/Login";
+import AdminRoute from "./admin/components/AdminRoute";
+import AdminDashboard from "./admin/pages/Dashboard";
+import AdminProperties from "./admin/pages/Properties";
+import AdminPropertyForm from "./admin/pages/PropertyForm";
+import AdminEnquiries from "./admin/pages/Enquiries";
+import AdminTestimonials from "./admin/pages/Testimonials";
+import AdminLocations from "./admin/pages/Locations";
+import AdminSettings from "./admin/pages/Settings";
 
 function LangRedirect() {
   return <Navigate to="/en" replace />;
@@ -43,6 +52,18 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Route>
           <Route path="*" element={<NotFound />} />
+          {/* Admin */}
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin" element={<AdminRoute />}>
+            <Route index element={<AdminDashboard />} />
+            <Route path="properties" element={<AdminProperties />} />
+            <Route path="properties/new" element={<AdminPropertyForm />} />
+            <Route path="properties/:id/edit" element={<AdminPropertyForm />} />
+            <Route path="enquiries" element={<AdminEnquiries />} />
+            <Route path="testimonials" element={<AdminTestimonials />} />
+            <Route path="locations" element={<AdminLocations />} />
+            <Route path="settings" element={<AdminSettings />} />
+          </Route>
         </Routes>
       </BrowserRouter>
     </LanguageProvider>

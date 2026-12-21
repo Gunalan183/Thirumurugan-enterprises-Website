@@ -367,30 +367,30 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="relative mx-3 mt-6 mb-6 overflow-hidden rounded-[2rem] bg-maroon-950 py-20 sm:mx-6 lg:mx-8">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_120%,rgba(198,165,107,0.28),transparent_60%),radial-gradient(ellipse_at_85%_-10%,rgba(143,38,61,0.5),transparent_55%)]" />
+      <section className="relative mx-3 mt-6 mb-6 overflow-hidden rounded-[2rem] bg-white py-20 shadow-[0_20px_60px_rgb(37_35_41/0.08)] ring-1 ring-warmgrey-300/50 sm:mx-6 lg:mx-8">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_120%,rgba(198,165,107,0.18),transparent_60%),radial-gradient(ellipse_at_85%_-10%,rgba(143,38,61,0.08),transparent_55%)]" />
         <div className="hero-parallax-slow pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-gold-500/10 blur-3xl" />
-        <div className="hero-parallax-fast pointer-events-none absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-burgundy-500/20 blur-3xl" />
+        <div className="hero-parallax-fast pointer-events-none absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-burgundy-500/10 blur-3xl" />
         <div className="relative mx-auto flex max-w-4xl flex-col items-center gap-7 px-4 text-center sm:px-6">
           <div className="flex items-center gap-4">
             <span className="h-px w-14 bg-gradient-to-r from-transparent to-gold-500" />
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-400">
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-burgundy-600">
               {lang === "ta" ? "தொடங்குங்கள்" : "Get Started"}
             </p>
             <span className="h-px w-14 bg-gradient-to-l from-transparent to-gold-500" />
           </div>
-          <h2 className="font-display text-3xl font-semibold leading-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="font-display text-3xl font-semibold leading-tight text-charcoal-900 sm:text-4xl lg:text-5xl">
             {t("home.ctaTitle")}
           </h2>
           <div className="h-px w-28 bg-gradient-to-r from-gold-500 to-gold-300" />
-          <p className="max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">{t("home.ctaText")}</p>
+          <p className="max-w-xl text-base leading-relaxed text-charcoal-500 sm:text-lg">{t("home.ctaText")}</p>
           <div className="mt-2 flex flex-wrap justify-center gap-4">
             <Button to={`${base}/contact`} variant="gold" size="lg">{t("common.contactUs")}</Button>
             <a
               href={`tel:${BUSINESS.phonePrimary.replace(/\s/g, "")}`}
-              className="glass inline-flex items-center gap-2 rounded-full px-8 py-4 text-base font-semibold text-white transition-all duration-300 hover:border-gold-400/50"
+              className="inline-flex items-center gap-2 rounded-full border border-maroon-800/20 bg-white px-8 py-4 text-base font-semibold text-maroon-800 transition-all duration-300 hover:border-gold-500 hover:text-maroon-700"
             >
-              <PhoneCall size={18} className="text-gold-400" /> {BUSINESS.phonePrimary}
+              <PhoneCall size={18} className="text-gold-600" /> {BUSINESS.phonePrimary}
             </a>
           </div>
         </div>

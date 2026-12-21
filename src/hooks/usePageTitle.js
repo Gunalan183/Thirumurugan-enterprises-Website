@@ -3,7 +3,9 @@ import { useLocation, useParams } from "react-router-dom";
 
 const SITE_NAME = "Thirumurugan Enterprises";
 const DEFAULT_DESC =
-  "Thirumurugan Enterprises - Your Property Journey Starts With Trust. Property sale, purchase and rental services in Cheyyur, Chengalpattu, Tamil Nadu.";
+  "Thirumurugan Enterprises - Real estate services in Othiyur, Cheyyur, ECR (East Coast Road) and Chengalpattu. Property sale, purchase and rental with personal assistance.";
+const SITE_KEYWORDS =
+  "Thirumurugan Enterprises, Othiyur real estate, Cheyyur property, ECR East Coast Road plots, Nainarkuppam land, Chengalpattu houses for sale, property rental Cheyyur";
 
 function upsertMeta(attr, key, content) {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`);
@@ -38,13 +40,14 @@ export function usePageTitle(title, description) {
     const canonical = `${window.location.origin}${location.pathname}`;
     const fullTitle = title
       ? title.includes("|") ? title : `${title} | ${SITE_NAME}`
-      : `${SITE_NAME} | Real Estate in Cheyyur, Chengalpattu`;
+      : `${SITE_NAME} | Real Estate in Othiyur, Cheyyur & ECR`;
     const locale = lang === "ta" ? "ta_IN" : "en_IN";
 
     document.title = fullTitle;
     document.documentElement.lang = lang === "ta" ? "ta" : "en";
 
     upsertMeta("name", "description", desc);
+    upsertMeta("name", "keywords", SITE_KEYWORDS);
     upsertLink("canonical", canonical);
 
     upsertMeta("property", "og:site_name", SITE_NAME);
@@ -60,7 +63,7 @@ export function usePageTitle(title, description) {
     upsertMeta("name", "twitter:description", desc);
 
     return () => {
-      document.title = `${SITE_NAME} | Real Estate in Cheyyur, Chengalpattu`;
+      document.title = `${SITE_NAME} | Real Estate in Othiyur, Cheyyur & ECR`;
     };
   }, [title, description, location.pathname, lang]);
 }

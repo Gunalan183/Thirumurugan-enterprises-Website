@@ -15,7 +15,7 @@ export const BUSINESS = {
     line2: "Nainarkuppam Post, Cheyyur Taluk,",
     line3: "Chengalpattu District, Tamil Nadu – 603302.",
   },
-  primaryLocation: "Cheyyur, Chengalpattu, Tamil Nadu, India",
+  primaryLocation: "Othiyur, Cheyyur (ECR), Chengalpattu, Tamil Nadu",
   mapEmbedUrl:
     "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3897.949131714234!2d80.02944157506558!3d12.319210787939285!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTLCsDE5JzA5LjIiTiA4MMKwMDEnNTUuMyJF!5e0!3m2!1sen!2sin!4v1797853705653!5m2!1sen!2sin",
   coordinates: { lat: 12.319210787939285, lng: 80.02944157506558 },

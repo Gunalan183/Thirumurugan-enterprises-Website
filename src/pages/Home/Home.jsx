@@ -39,8 +39,8 @@ export default function Home() {
   const whyItems = t("home.whyItems");
   usePageTitle(
     lang === "ta"
-      ? "Thirumurugan Enterprises | செய்யூர், செங்கல்பட்டு ரியல் எஸ்டேட்"
-      : "Thirumurugan Enterprises | Real Estate in Cheyyur, Chengalpattu"
+      ? "Thirumurugan Enterprises | ஓதியூர், செய்யூர், ECR ரியல் எஸ்டேட்"
+      : "Thirumurugan Enterprises | Real Estate in Othiyur, Cheyyur & ECR"
   );
 
   // GSAP hero parallax — decorative layers drift at different speeds on scroll.

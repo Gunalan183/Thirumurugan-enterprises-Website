@@ -100,7 +100,7 @@ export default {
   home: {
     heroTitle: "Your Property Journey Starts With Trust.",
     heroDescription:
-      "Discover the right land, house or rental property with Thirumurugan Enterprises. We help make your property search simpler through personal assistance and clear communication.",
+      "Discover the right land, house or rental property with Thirumurugan Enterprises in Othiyur, Cheyyur, ECR (East Coast Road) and Chengalpattu. We help make your property search simpler through personal assistance and clear communication.",
     searchTitle: "Find Your Property",
     searchSubtitle: "Search land, houses and rentals across our service areas.",
     featuredProperties: "Featured Properties",
@@ -122,7 +122,7 @@ export default {
       { title: "Convenient Direct Contact", text: "Reach us directly by phone or WhatsApp whenever you need." },
     ],
     areasTitle: "Areas We Serve",
-    areasSubtitle: "Serving customers across Chengalpattu district and nearby regions.",
+    areasSubtitle: "Serving customers across Othiyur, Cheyyur, ECR, Nainarkuppam and Chengalpattu.",
     testimonialsTitle: "What Our Customers Say",
     testimonialsSubtitle: "Genuine feedback from customers we have assisted.",
     ctaTitle: "Ready to Find Your Property?",
@@ -229,7 +229,7 @@ export default {
       othiyur: {
         name: "Othiyur",
         intro:
-          "Othiyur is our home base, where our office is located. We provide personal, on-ground assistance for property enquiries in this area.",
+          "Othiyur is our home base, located near the East Coast Road (ECR) in Cheyyur taluk. We provide personal, on-ground assistance for property enquiries in Othiyur and nearby areas.",
       },
       cheyyur: {
         name: "Cheyyur",

@@ -42,30 +42,30 @@ export default function Navbar() {
   }, [open]);
 
   const linkClass = ({ isActive }) =>
-    `relative rounded-full px-4 py-2 text-sm font-medium tracking-wide transition-colors duration-300 ${
+    `relative rounded-full px-3 py-1.5 text-[13px] font-medium tracking-wide transition-colors duration-300 ${
       isActive ? "text-gold-300" : "text-white/80 hover:text-white"
     } ${isActive ? "bg-white/10" : "hover:bg-white/5"}`;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+    <header className="fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-maroon-950 via-maroon-950/85 to-maroon-950/40 px-3 pb-6 pt-2.5 backdrop-blur-sm sm:px-5 sm:pb-8 sm:pt-3">
       <motion.div
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className={`glass-dark glass-sheen mx-auto flex max-w-6xl items-center justify-between gap-4 overflow-hidden rounded-2xl px-4 py-2.5 transition-all duration-500 sm:px-6 ${
+        className={`glass-dark glass-sheen mx-auto flex max-w-6xl items-center justify-between gap-3 overflow-hidden rounded-xl px-3 py-1.5 transition-all duration-500 sm:px-5 ${
           scrolled ? "shadow-[0_16px_48px_rgb(10_4_8/0.45)]" : ""
         }`}
       >
         {/* Logo */}
         <Link to={base} className="flex items-center gap-3 group">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-gold-400 to-gold-500 text-maroon-950 shadow-[0_4px_14px_rgb(198_165_107/0.4)] transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
-            <Building2 size={20} strokeWidth={2.2} />
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-gold-400 to-gold-500 text-maroon-950 shadow-[0_4px_14px_rgb(198_165_107/0.4)] transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
+            <Building2 size={17} strokeWidth={2.2} />
           </span>
           <span className="leading-tight">
-            <span className="block font-display text-lg font-semibold tracking-wide text-white">
+            <span className="block font-display text-[15px] font-semibold tracking-wide text-white">
               Thirumurugan
             </span>
-            <span className="block text-[10px] font-semibold uppercase tracking-[0.28em] text-gold-400">
+            <span className="block text-[9px] font-semibold uppercase tracking-[0.28em] text-gold-400">
               Enterprises
             </span>
           </span>
@@ -107,7 +107,7 @@ export default function Navbar() {
 
         {/* Mobile toggle */}
         <button
-          className="rounded-xl p-2 text-white transition-colors hover:bg-white/10 lg:hidden"
+          className="rounded-lg p-1.5 text-white transition-colors hover:bg-white/10 lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? t("nav.close") : t("nav.menu")}
           aria-expanded={open}

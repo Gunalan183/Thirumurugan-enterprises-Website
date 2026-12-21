@@ -322,24 +322,26 @@ export default function Home() {
       </section>
 
       {/* AREAS WE SERVE */}
-      <section className="bg-white py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading eyebrow={lang === "ta" ? "சேவை பகுதி" : "Coverage"} title={t("home.areasTitle")} subtitle={t("home.areasSubtitle")} />
+      {/* AREAS WE SERVE */}
+      <section className="relative mx-3 mt-6 overflow-hidden rounded-[2rem] bg-gradient-to-br from-maroon-900 via-maroon-800 to-burgundy-600 py-20 sm:mx-6 lg:mx-8">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(198,165,107,0.18),transparent_55%)]" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading dark eyebrow={lang === "ta" ? "சேவை பகுதி" : "Coverage"} title={t("home.areasTitle")} subtitle={t("home.areasSubtitle")} />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {INITIAL_LOCATIONS.map((loc, i) => (
               <Reveal key={loc.slug} delay={i * 0.08}>
                 <Link
                   to={`${base}/locations/${loc.slug}`}
-                  className="group flex items-center gap-4 rounded-2xl border border-warmgrey-300/60 bg-ivory-50 p-5 transition-all duration-300 hover:border-gold-500/50 hover:bg-white hover:shadow-card"
+                  className="group glass relative flex items-center gap-4 overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur transition-all duration-300 hover:border-gold-400/50 hover:bg-white/10"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-maroon-800 text-gold-400">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold-500 text-maroon-950 transition-transform duration-300 group-hover:scale-110">
                     <MapPin size={20} />
                   </span>
                   <div>
-                    <p className="font-display font-semibold text-charcoal-900">{lang === "ta" ? AREA_TA[loc.slug] : loc.name}</p>
-                    <p className="text-xs text-charcoal-500">{t("locations.viewProperties")}</p>
+                    <p className="font-display font-semibold text-white">{lang === "ta" ? AREA_TA[loc.slug] : loc.name}</p>
+                    <p className="text-xs text-gold-300/80">{t("locations.viewProperties")}</p>
                   </div>
-                  <ArrowRight size={16} className="ml-auto text-charcoal-400 transition-transform group-hover:translate-x-1 group-hover:text-gold-500" />
+                  <ArrowRight size={16} className="ml-auto text-white/50 transition-all group-hover:translate-x-1 group-hover:text-gold-400" />
                 </Link>
               </Reveal>
             ))}

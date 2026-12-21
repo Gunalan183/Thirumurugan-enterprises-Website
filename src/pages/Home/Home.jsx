@@ -276,7 +276,7 @@ export default function Home() {
       </section>
 
       {/* SERVICES */}
-      <section className="bg-maroon-800 py-20">
+      <section className="mx-3 mt-6 overflow-hidden rounded-[2rem] bg-maroon-800 py-20 sm:mx-6 lg:mx-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading dark title={t("home.servicesTitle")} subtitle={t("home.servicesSubtitle")} />
           <div className="mt-12 grid gap-6 md:grid-cols-3">

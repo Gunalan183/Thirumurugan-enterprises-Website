@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { LanguageProvider } from "./context/LanguageContext";
 import Layout from "./components/layout/Layout";
+import ScrollToTop from "./components/shared/ScrollToTop";
 const Home = lazy(() => import("./pages/Home/Home"));
 const About = lazy(() => import("./pages/About/About"));
 const Properties = lazy(() => import("./pages/Properties/Properties"));
@@ -42,6 +43,7 @@ export default function App() {
   return (
     <LanguageProvider>
       <BrowserRouter>
+        <ScrollToTop />
         <Suspense fallback={adminFallback}>
         <Routes>
           <Route path="/" element={<LangRedirect />} />

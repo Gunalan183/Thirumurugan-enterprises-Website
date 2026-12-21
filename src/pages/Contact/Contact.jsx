@@ -55,19 +55,22 @@ export default function Contact() {
                 ))}
               </ul>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Button
-                  href={`https://wa.me/${BUSINESS.whatsappNumbers[0]}?text=${encodeURIComponent(
-                    lang === "ta"
-                      ? "வணக்கம் Thirumurugan Enterprises, நான் உங்கள் சொத்து சேவைகள் பற்றி பேச விரும்புகிறேன்."
-                      : "Hello Thirumurugan Enterprises, I would like to discuss your property services."
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="primary"
-                  size="sm"
-                >
-                  <MessageCircle size={16} /> WhatsApp
-                </Button>
+                {BUSINESS.whatsappNumbers.map((num) => (
+                  <Button
+                    key={num}
+                    href={`https://wa.me/${num}?text=${encodeURIComponent(
+                      lang === "ta"
+                        ? "வணக்கம் Thirumurugan Enterprises, நான் உங்கள் சொத்து சேவைகள் பற்றி பேச விரும்புகிறேன்."
+                        : "Hello Thirumurugan Enterprises, I would like to discuss your property services."
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    variant="primary"
+                    size="sm"
+                  >
+                    <MessageCircle size={16} /> WhatsApp {num === BUSINESS.whatsappNumbers[0] ? "" : "(Alt)"}
+                  </Button>
+                ))}
                 <Button
                   href={`https://www.google.com/maps/search/?api=1&query=${BUSINESS.coordinates.lat},${BUSINESS.coordinates.lng}`}
                   target="_blank"

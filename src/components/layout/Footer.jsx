@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { Building2, Mail, MapPin, Phone } from "lucide-react";
+import { Building2, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
 import { BUSINESS } from "../../constants/business";
 
@@ -78,6 +78,20 @@ export default function Footer() {
             <li className="flex items-start gap-2">
               <Phone size={15} className="mt-0.5 shrink-0 text-gold-500" />
               <span>{BUSINESS.phones.join(" · ")}</span>
+            </li>
+            <li>
+              <a
+                href={`https://wa.me/${BUSINESS.whatsappNumbers[0]}?text=${encodeURIComponent(
+                  lang === "ta"
+                    ? "வணக்கம் Thirumurugan Enterprises, நான் உங்கள் சொத்து சேவைகள் பற்றி பேச விரும்புகிறேன்."
+                    : "Hello Thirumurugan Enterprises, I would like to discuss your property services."
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-sm text-[#25D366] transition-colors hover:text-green-400"
+              >
+                <MessageCircle size={15} className="shrink-0" /> WhatsApp
+              </a>
             </li>
             <li className="flex items-start gap-2">
               <Mail size={15} className="mt-0.5 shrink-0 text-gold-500" />

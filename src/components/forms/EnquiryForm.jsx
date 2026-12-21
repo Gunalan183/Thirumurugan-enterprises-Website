@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -10,6 +10,7 @@ import { submitEnquiry } from "../../services/enquiries";
 const schemaFor = (t) =>
   z.object({
     name: z.string().trim().min(2, t("common.required")),
+    website: z.string().optional(), // honeypot — must stay empty
     mobile: z
       .string()
       .trim()
@@ -33,6 +34,8 @@ const labelCls = "mb-1.5 block text-sm font-semibold text-charcoal-700";
 export default function EnquiryForm({ defaultService }) {
   const { lang, t } = useLanguage();
   const [status, setStatus] = useState("idle"); // idle | submitting | success | error
+  const [rateLimited, setRateLimited] = useState(false);
+  const mountedAt = useRef(Date.now());
   const services = t("common.servicesList");
 
   const {
@@ -46,9 +49,26 @@ export default function EnquiryForm({ defaultService }) {
   });
 
   const onSubmit = async (data) => {
+    // Honeypot: bots fill hidden fields — pretend success, store nothing.
+    if (data.website) {
+      setStatus("success");
+      return;
+    }
+    // Time-trap: real users can't submit in under 3 seconds.
+    if (Date.now() - mountedAt.current < 3000) {
+      setStatus("error");
+      return;
+    }
+    // Rate limit: one submission per 60 seconds per browser.
+    const last = Number(localStorage.getItem("te-last-enquiry") || 0);
+    if (Date.now() - last < 60000) {
+      setRateLimited(true);
+      return;
+    }
     setStatus("submitting");
     try {
       await submitEnquiry(data);
+      localStorage.setItem("te-last-enquiry", String(Date.now()));
       await new Promise((r) => setTimeout(r, 400));
       setStatus("success");
       reset({ service: defaultService || "" });
@@ -74,6 +94,15 @@ export default function EnquiryForm({ defaultService }) {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+      {/* Honeypot — hidden from users, bots fill it */}
+      <input
+        type="text"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-0 w-0 opacity-0"
+        {...register("website")}
+      />
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className={labelCls} htmlFor="ef-name">{t("common.name")} *</label>
@@ -128,6 +157,13 @@ export default function EnquiryForm({ defaultService }) {
       </div>
 
       {status === "error" && <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{t("common.enquiryError")}</p>}
+      {rateLimited && (
+        <p className="rounded-lg bg-gold-500/10 px-4 py-3 text-sm text-maroon-900">
+          {lang === "ta"
+            ? "தயவுசெய்து ஒரு நிமிடத்திற்கு பிறகு மீண்டும் முயற்சிக்கவும்."
+            : "Please wait a moment before submitting again."}
+        </p>
+      )}
 
       <button
         type="submit"
